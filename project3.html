@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rancangan Mini Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>Report Siswa TIK</h1>
+      <nav>
+        <a href="index.html">&#8592; Kembali</a>
+        <button id="btn-darkmode" onclick="toggleDarkMode()" title="Ganti tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="project-header">
+    <div class="container">
+      <h1>Konsep Desain dan UI/UX Branding Website Pulau Socotra</h1>
+      <p>UI/UX Concept &bull; Perencanaan Struktur &bull; Branding</p>
+    </div>
+  </div>
+
+  <div class="project-konten">
+    <div class="container">
+      <h2>Deskripsi Proyek</h2>
+      <p>
+        Proyek ini merupakan fase perencanaan konseptual, arsitektur informasi, dan perancangan antarmuka (UI/UX) untuk membangun identitas digital Pulau Socotra. Mengingat Socotra adalah Situs Warisan Dunia UNESCO yang sangat unik dan terisolasi, perancangan website ini difokuskan untuk menonjolkan visual keindahan alam secara eksklusif. Konsep desain menggunakan pendekatan minimalis dengan dominasi warna merah tua yang terinspirasi dari getah Pohon Darah Naga serta warna biru cerah yang melambangkan kejernihan laut di sana.
+      </p>
+
+      <h2>Rencana Struktur Halaman</h2>
+      <p>
+        Rancangan ini mencakup tiga halaman utama yang disusun secara sistematis. Halaman pertama (Beranda) menggunakan <em>Hero Section</em> dengan visual pohon Dragon's Blood dan kartu sorotan untuk flora, bukit pasir, serta laut kristal. Halaman kedua (Detail Wisata & Galeri) menerapkan struktur dua kolom yang rapi untuk menyajikan narasi sejarah kepulauan beserta susunan <em>Gallery Grid</em>. Halaman ketiga (Registrasi & Kontak) menyediakan kartu formulir interaktif yang bersih lengkap dengan menu pilihan paket perjalanan.
+      </p>
+      <div style="margin-top: 30px; margin-bottom: 30px;">
+        <a href="https://docs.google.com/document/d/1-M0veP5nBHPPZTlS3mqEK2LE2H9rlHlPr8MyhQ8Yz4E/edit?usp=sharing" target="_blank" class="tombol">Lihat Rancangan (Google Docs) &#8599;</a>
+      </div>
+      <a href="index.html" class="tombol sekunder">&#8592; Kembali ke Halaman Utama</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>James Reynaldi Darmawan &mdash; XIA5 &mdash; SMA Kolese Kanisius</p>
+  </footer>
+
+  <script>
+    // Dark mode — kode yang sama, berlaku di semua halaman
+    const btn = document.getElementById("btn-darkmode");
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      btn.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("tema", isDark ? "dark" : "light");
+    }
+
+    if (localStorage.getItem("tema") === "dark") {
+      document.body.classList.add("dark");
+      btn.textContent = "☀️";
+    }
+  </script>
+
+</body>
+</html>

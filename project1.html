@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analisis pengembangan website</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>Report Siswa TIK</h1>
+      <nav>
+        <a href="index.html">&#8592; Kembali</a>
+        <button id="btn-darkmode" onclick="toggleDarkMode()" title="Ganti tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="project-header">
+    <div class="container">
+      <h1>Analisis Pengembangan Fitur Website Peta Wisata Indonesia</h1>
+      <p>Analisis</p>
+    </div>
+  </div>
+
+  <div class="project-konten">
+    <div class="container">
+      <p>Proyek kelompok ini berfokus pada analisis interaktif untuk mengevaluasi dan merancang cetak biru pengembangan masa depan dari platform Peta Wisata Indonesia. Kami mengidentifikasi keterbatasan fungsionalitas platform saat ini dan merumuskan solusi strategis guna meningkatkan pengalaman pengguna (user experience) secara menyeluruh. Berikut ini adalah hasilnya:</p>
+      <p><b>Ekspansi Basis Data Destinasi:</b> Merancang penambahan variasi destinasi dari berbagai daerah untuk menyajikan visualisasi kekayaan pariwisata Indonesia yang komprehensif. <br>
+         <b>Pengayaan Informasi Terintegrasi:</b> Menyusun struktur data informasi yang lebih mendalam, mencakup jenis wisata, detail lokasi, serta karakteristik unik dari setiap destinasi. <br>
+          <b>Sistem Pencarian Responsif (Search Feature):</b> Merencanakan integrasi kolom pencarian berbasis kata kunci (keywords) untuk meningkatkan efisiensi navigasi manual menjadi pencarian praktis. <br>
+           <b>Taksonomi & Kategorisasi Wisata:</b> Mengelompokkan destinasi ke dalam beberapa segmen spesifik seperti Wisata Alam, Wisata Budaya, dan Wisata Pantai untuk sistem filtrasi yang rapi.  </p>
+      <div style="margin-top: 30px; margin-bottom: 30px;">
+        <a href="https://decadienes.github.io/Peta-Indonesia/" target="_blank" class="tombol">Lihat Website Utama (Live Demo) &#8599;</a>
+      </div>
+        <a href="index.html" class="tombol sekunder">&#8592; Kembali ke Halaman Utama</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>James Reynaldi Darmawan &mdash; XIA5 &mdash; SMA Kolese Kanisius</p>
+  </footer>
+
+  <script>
+    // Dark mode — kode yang sama, berlaku di semua halaman
+    const btn = document.getElementById("btn-darkmode");
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      btn.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("tema", isDark ? "dark" : "light");
+    }
+
+    if (localStorage.getItem("tema") === "dark") {
+      document.body.classList.add("dark");
+      btn.textContent = "☀️";
+    }
+  </script>
+
+</body>
+</html>

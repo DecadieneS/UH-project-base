@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Siswa — TIK</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ======== HEADER ======== -->
+  <header>
+    <div class="container">
+      <h1>Report Siswa TIK</h1>
+      <nav>
+        <a href="#biodata">Biodata</a>
+        <a href="#nilai">Nilai</a>
+        <a href="#project">Project</a>
+        <!-- Tombol dark mode -->
+        <button id="btn-darkmode" onclick="toggleDarkMode()" title="Ganti tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ======== HERO ======== -->
+  <div class="hero">
+    <div class="container">
+      <h2 style="font-size:26px; font-weight:800; color:#fff; margin-bottom:0;">Laporan Siswa</h2>
+      <p>Teknologi Informasi dan Komunikasi &bull; Kelas XI &bull; Semester Genap</p>
+    </div>
+  </div>
+
+  <!-- ======== BIODATA ======== -->
+  <section id="biodata">
+    <div class="container">
+      <h2>Biodata Siswa</h2>
+
+      <div class="profil-card">
+
+        <div class="foto-wrapper">
+          <!-- Ganti <div> ini dengan <img class="foto-profil" src="foto.jpg"> jika sudah punya foto -->
+          <img class="foto-profil" src="foto.jpeg">
+          <p class="foto-nama">James Reynaldi Darmawan</p>
+          <p class="foto-kelas">XIA5</p>
+
+          <!-- ── TOMBOL SALIN KONTAK ── -->
+          <div class="kontak-list">
+            <button class="btn-kontak" onclick="salinTeks('2415627james@kanisius.sch.id', this)">
+              📧 Salin Email
+            </button>
+            <button class="btn-kontak" onclick="salinTeks('081296354670', this)">
+              📱 Salin No. HP
+            </button>
+          </div>
+        </div>
+
+        <div class="bio-list">
+          <p><span>Nama</span>      <span>James Reynaldi Darmawan</span></p>
+          <p><span>Kelas</span>     <span>XIA5</span></p>
+          <p><span>Sekolah</span>   <span>SMA Kolese Kanisius</span></p>
+          <p><span>Hobi</span>      <span>Melukis</span></p>
+          <p><span>Cita-cita</span> <span>Engineer</span></p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== TENTANG SAYA ======== -->
+  <section id="deskripsi" style="padding-top:0;">
+    <div class="container">
+      <h2>Tentang Saya</h2>
+      <div style="background:var(--kartu-bg); border:1px solid var(--border); border-radius:12px; padding:22px; font-size:15px; color:var(--teks-abu); line-height:1.8; transition:background 0.3s;">
+        Saya adalah James Reynaldi Darmawan, siswa SMA Kolese Kanisius Jakarta. Saya berada pada kelas XIA5 dengan nomor absen 18.
+        Saya senang membaca, melukis, dan bermain badminton. 
+        Saya sudah belajar TIK dari SMP. Selama saya belajar pelajaran ini, saya selalu terkagum dengan apa yang ada.
+        Saya mempelajari pemograman web karena saya merasa tertarik dengan pemograman web. 
+        Saya merasa penasaran tentang bagaimana developer memogram website
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== TABEL NILAI ======== -->
+  <section id="nilai">
+    <div class="container">
+      <h2>Tabel Nilai</h2>
+
+      <!-- Kotak statistik — angka diisi oleh count-up JS -->
+      <div class="nilai-stats">
+        <div class="stat-box">
+          <div class="stat-angka" id="stat-rata">0</div>
+          <div class="stat-label">Rata-rata</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-angka" id="stat-tertinggi">0</div>
+          <div class="stat-label">Tertinggi</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-angka" id="stat-jumlah">0</div>
+          <div class="stat-label">Jumlah Projek</div>
+        </div>
+      </div>
+
+      <div class="tabel-wrapper">
+        <table>
+          <thead>
+            <tr><th>No.</th><th>Materi</th><th>Nilai</th></tr>
+          </thead>
+          <tbody id="tbody-nilai">
+            <!-- Diisi JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== PROJECT ======== -->
+  <section id="project">
+    <div class="container">
+      <h2>Project Saya</h2>
+      <div class="cards" id="project-cards">
+        <!-- Diisi JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer>
+    <p>James Reynaldi Darmawan &mdash; XIA5 &mdash; SMA Kolese Kanisius</p>
+  </footer>
+
+
+  <!-- ======================================================
+       JAVASCRIPT
+  ====================================================== -->
+  <script>
+
+    /* ─────────────────────────────────────────
+       DATA — ubah di sini, tampilan ikut berubah
+    ───────────────────────────────────────── */
+    const dataNilai = [
+      { no: 1, materi: "Analisis pengembangan website", nilai: 100 },
+      { no: 2, materi: "Web Biodata", nilai: 100 },
+      { no: 3, materi: "Rancangan mini project", nilai: 100 },
+      { no: 4, materi: "Laporan mini project", nilai: 100 },
+      { no: 5, materi: "Analisis Javascript mini project", nilai: 85 },
+    ];
+
+    const dataProject = [
+      { num:"01", nama:"Analisis pengembangan website", deskripsi:"Analisis potensi pengembangan website peta", link:"project1.html" },
+      { num:"02", nama:"Web Biodata", deskripsi:"Projek mengembangkan web biodata singkat", link:"project2.html" },
+      { num:"03", nama:"Rancangan mini project", deskripsi:"Pembuatan rancangan untuk mini project web branding", link:"project3.html" },
+      { num:"04", nama:"Laporan mini project", deskripsi:"Laporan dan pembuatan website mini project", link:"project4.html" },
+      { num:"05", nama:"Analisis Javascript mini project", deskripsi:"Analisis penggunaan Javascript pada website mini project", link:"project5.html" },
+    ];
+
+
+    /* ─────────────────────────────────────────
+       FITUR 1: DARK MODE
+       Menyimpan pilihan ke localStorage supaya
+       tema tidak reset saat halaman di-refresh
+    ───────────────────────────────────────── */
+    const btn = document.getElementById("btn-darkmode");
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+
+      // Cek apakah sekarang dark atau light
+      const isDark = document.body.classList.contains("dark");
+
+      // Ganti ikon tombol sesuai tema aktif
+      btn.textContent = isDark ? "☀️" : "🌙";
+
+      // Simpan pilihan ke localStorage (memori browser)
+      localStorage.setItem("tema", isDark ? "dark" : "light");
+    }
+
+    // Saat halaman dibuka, cek apakah ada tema tersimpan
+    if (localStorage.getItem("tema") === "dark") {
+      document.body.classList.add("dark");
+      btn.textContent = "☀️";
+    }
+
+
+    /* ─────────────────────────────────────────
+       FITUR 2: SALIN KONTAK
+       Menyalin teks ke clipboard, lalu tombol
+       berubah warna sebagai konfirmasi
+    ───────────────────────────────────────── */
+    function salinTeks(teks, elTombol) {
+      // navigator.clipboard adalah API browser untuk menyalin teks
+      navigator.clipboard.writeText(teks).then(() => {
+        const labelAsli = elTombol.textContent;
+        elTombol.textContent = "✓ Tersalin!";
+        elTombol.classList.add("tersalin");
+
+        // Kembalikan tombol ke semula setelah 2 detik
+        setTimeout(() => {
+          elTombol.textContent = labelAsli;
+          elTombol.classList.remove("tersalin");
+        }, 2000);
+      });
+    }
+
+
+    /* ─────────────────────────────────────────
+       FITUR 3: COUNT-UP ANIMASI ANGKA NILAI
+       Menggunakan IntersectionObserver:
+       animasi hanya jalan saat kotak statistik
+       masuk ke layar (bukan saat halaman dibuka)
+    ───────────────────────────────────────── */
+    function hitungStatistik() {
+      const total    = dataNilai.reduce((sum, d) => sum + d.nilai, 0);
+      const rata     = Math.round(total / dataNilai.length);
+      const tertinggi = Math.max(...dataNilai.map(d => d.nilai));
+      const jumlah   = dataNilai.length;
+      return { rata, tertinggi, jumlah };
+    }
+
+    // Animasi angka dari 0 ke target selama ~1 detik
+    function animasiAngka(elId, target, durasi = 1000) {
+      const el    = document.getElementById(elId);
+      const mulai = performance.now();
+
+      function langkah(sekarang) {
+        const progress = Math.min((sekarang - mulai) / durasi, 1);
+        el.textContent = Math.round(progress * target);
+        if (progress < 1) requestAnimationFrame(langkah);
+      }
+
+      requestAnimationFrame(langkah);
+    }
+
+    // IntersectionObserver: pantau apakah elemen terlihat di layar
+    const statsEl = document.querySelector(".nilai-stats");
+    let sudahAnimasi = false;
+
+    const observer = new IntersectionObserver((entries) => {
+      // entries[0].isIntersecting = true artinya elemen sedang terlihat
+      if (entries[0].isIntersecting && !sudahAnimasi) {
+        sudahAnimasi = true; // pastikan animasi hanya jalan sekali
+
+        const { rata, tertinggi, jumlah } = hitungStatistik();
+        animasiAngka("stat-rata",      rata);
+        animasiAngka("stat-tertinggi", tertinggi);
+        animasiAngka("stat-jumlah",    jumlah);
+      }
+    });
+
+    observer.observe(statsEl);
+
+
+    /* ─────────────────────────────────────────
+       RENDER TABEL & CARDS
+    ───────────────────────────────────────── */
+    function renderTabel() {
+      const tbody = document.getElementById("tbody-nilai");
+      dataNilai.forEach(d => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${d.no}</td>
+          <td>${d.materi}</td>
+          <td class="${d.nilai >= 85 ? 'nilai-bagus' : ''}">${d.nilai}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderCards() {
+      const wrapper = document.getElementById("project-cards");
+      dataProject.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+          <p class="card-num">PROJECT ${p.num}</p>
+          <h3>${p.nama}</h3>
+          <p>${p.deskripsi}</p>
+          <a href="${p.link}" class="tombol">Lihat &rarr;</a>
+        `;
+        wrapper.appendChild(div);
+      });
+    }
+
+    // Jalankan saat halaman siap
+    renderTabel();
+    renderCards();
+
+  </script>
+
+</body>
+</html>

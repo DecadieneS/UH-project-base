@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 4 — Laporan Mini Project Socotra Explore</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>Report Siswa TIK</h1>
+      <nav>
+        <a href="index.html">&#8592; Kembali</a>
+        <button id="btn-darkmode" onclick="toggleDarkMode()" title="Ganti tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="project-header">
+    <div class="container">
+      <h1>Laporan Mini Project Socotra Explore</h1>
+      <p>HTML &bull; CSS &bull; JavaScript &bull; Production-Ready</p>
+    </div>
+  </div>
+
+  <div class="project-konten">
+    <div class="container">
+     <h2>Deskripsi Proyek</h2>
+      <p>
+        Proyek ini merupakan tahap realisasi dan implementasi penuh dari rancangan konsep branding ke dalam kode program siap pakai (production-ready website). Platform digital ini dirancang untuk mengemas keunikan lanskap alam eksotis Pulau Socotra, mulai dari fenomena purba Dragon's Blood Tree, formasi pegunungan granit yang tajam, hingga keindahan Gua Hoq, ke dalam sebuah pengalaman petualangan digital yang responsif, natural, dan interaktif bagi pengunjung.
+      </p>
+
+      <h2>Fitur dan Keunggulan Website</h2>
+      <p>
+        Website ini mengimplementasikan tata letak modern yang bersih dengan memanfaatkan ruang kosong secara optimal agar keindahan visual destinasi dapat lebih menonjol. Navigasi dibuat sederhana melalui interaksi navbar dan tombol interaktif yang memandu calon wisatawan mulai dari halaman utama, penjelajahan galeri dengan sistem grid yang teratur, hingga proses pengisian formulir pendaftaran ekspedisi.
+      </p>
+
+      <div style="margin-top: 30px; margin-bottom: 30px;">
+        <a href="https://decadienes.github.io/Socotra-Explore/index.html" target="_blank" class="tombol">Lihat Proyek Langsung (Live Demo) &#8599;</a>
+      </div>
+      <div style="margin-top: 15px; margin-bottom: 30px;">
+        <a href="https://docs.google.com/document/d/1af5lTMBXyMpfs53oZvr1LFlAngSits5HjKCyc0fCHuw/edit?usp=sharing" target="_blank" class="tombol sekunder">Lihat Dokumen Laporan (Google Docs) &#8599;</a>
+      </div>
+      <a href="index.html" class="tombol sekunder">&#8592; Kembali ke Halaman Utama</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>James Reynaldi Darmawan &mdash; XIA5 &mdash; SMA Kolese Kanisius</p>
+  </footer>
+
+  <script>
+    // Dark mode — kode yang sama, berlaku di semua halaman
+    const btn = document.getElementById("btn-darkmode");
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      btn.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("tema", isDark ? "dark" : "light");
+    }
+
+    if (localStorage.getItem("tema") === "dark") {
+      document.body.classList.add("dark");
+      btn.textContent = "☀️";
+    }
+  </script>
+
+</body>
+</html>

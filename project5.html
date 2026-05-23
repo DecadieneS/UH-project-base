@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 5 — Analisis JavaScript Mini Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <h1>Report Siswa TIK</h1>
+      <nav>
+        <a href="index.html">&#8592; Kembali</a>
+        <button id="btn-darkmode" onclick="toggleDarkMode()" title="Ganti tema">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="project-header">
+    <div class="container">
+      <h1>[Nama Project 1]</h1>
+      <p>JavaScript &bull; Analisis</p>
+    </div>
+  </div>
+
+  <div class="project-konten">
+    <div class="container">
+      <h2>Deskripsi Proyek</h2>
+      <p>
+        Proyek ini membahas studi mendalam mengenai penerapan JavaScript murni (Vanilla JS) untuk membangun fungsionalitas interaktivitas tingkat lanjut pada halaman pemesanan (booking page) website Socotra Explore. Analisis difokuskan pada bagaimana logika pemrograman digunakan untuk menangani data input secara aman di sisi klien sebelum dikirimkan ke server.
+      </p>
+
+      <h2>Rincian Logika Skrip</h2>
+      <p>
+        Sistem ini menerapkan dua fungsi utama berbasis manipulasi DOM. Pertama, fitur validasi formulir yang memeriksa panjang karakter input nama menggunakan properti length; jika kurang dari 3 karakter, fungsi e.preventDefault() akan membatalkan pengiriman data dan memicu popup peringatan. Kedua, algoritma kalkulasi biaya otomatis yang mendengarkan perubahan (change event) pada dropdown paket wisata, lalu menggunakan struktur pengkondisian if-else untuk menentukan estimasi tarif secara dinamis.
+      </p>
+      <div style="margin-top: 30px; margin-bottom: 30px;">
+        <a href="https://docs.google.com/document/d/1XSaDwi-Eb9gwBQIWe1mN_Xrfga2mkS9GBK1yPlrXTjE/edit?usp=sharing" target="_blank" class="tombol">Lihat Analisis Lengkap (Google Docs) &#8599;</a>
+      </div>
+      <a href="index.html" class="tombol sekunder">&#8592; Kembali ke Halaman Utama</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>James Reynaldi Darmawan &mdash; XIA5 &mdash; SMA Kolese Kanisius</p>
+  </footer>
+
+  <script>
+    // Dark mode — kode yang sama, berlaku di semua halaman
+    const btn = document.getElementById("btn-darkmode");
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      btn.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("tema", isDark ? "dark" : "light");
+    }
+
+    if (localStorage.getItem("tema") === "dark") {
+      document.body.classList.add("dark");
+      btn.textContent = "☀️";
+    }
+  </script>
+
+</body>
+</html>
